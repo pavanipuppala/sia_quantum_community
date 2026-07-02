@@ -12,10 +12,6 @@ export function useQuestionFilters() {
     setFilters({ category });
   }, [setFilters]);
 
-  const handleDifficultyChange = useCallback((difficulty: StoreFilters['difficulty']) => {
-    setFilters({ difficulty });
-  }, [setFilters]);
-
   const handleStatusChange = useCallback((status: StoreFilters['status']) => {
     setFilters({ status });
   }, [setFilters]);
@@ -39,7 +35,6 @@ export function useQuestionFilters() {
     filters,
     handleSearchChange,
     handleCategoryChange,
-    handleDifficultyChange,
     handleStatusChange,
     handleSortChange,
     handleAddTag,

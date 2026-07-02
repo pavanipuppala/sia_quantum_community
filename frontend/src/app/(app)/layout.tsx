@@ -96,8 +96,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col font-sans">
-      <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b bg-background px-4 lg:px-6">
+    <div className="flex min-h-screen flex-col font-sans bg-[#0B0B0F] text-foreground">
+      <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-white/5 bg-[#0B0B0F]/90 backdrop-blur-md px-4 lg:px-6">
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center space-x-2">
             <Atom className="h-6 w-6 text-primary" />
@@ -112,7 +112,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/notifications">
                 <Button variant="ghost" size="icon" className="relative">
                   <Bell className="h-5 w-5" />
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-primary rounded-full"></span>
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 bg-[#8B5CF6] rounded-full border border-[#0B0B0F]"></span>
                 </Button>
               </Link>
               <DropdownMenu>
@@ -128,7 +128,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
-                  className="w-56 bg-card border rounded-lg p-1 shadow-md"
+                  className="w-56 bg-[#17171E] border border-white/5 rounded-xl p-1 shadow-2xl text-foreground"
                 >
                   <div className="px-2 py-1.5 text-sm font-normal text-foreground">
                     <div className="flex flex-col space-y-1">
@@ -140,24 +140,24 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       </p>
                     </div>
                   </div>
-                  <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-border" />
+                  <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-white/5" />
                   <DropdownMenuItem
-                    className="cursor-pointer flex items-center p-2 rounded hover:bg-muted text-sm"
+                    className="cursor-pointer flex items-center p-2 rounded-lg hover:bg-white/5 text-sm font-medium transition-colors"
                     onClick={() => router.push("/profile")}
                   >
                     <User className="mr-2 h-4 w-4 text-muted-foreground" />
                     <span>My Profile</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    className="cursor-pointer flex items-center p-2 rounded hover:bg-muted text-sm"
+                    className="cursor-pointer flex items-center p-2 rounded-lg hover:bg-white/5 text-sm font-medium transition-colors"
                     onClick={() => router.push("/profile/edit")}
                   >
                     <Settings className="mr-2 h-4 w-4 text-muted-foreground" />
                     <span>Edit Profile</span>
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-border" />
+                  <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-white/5" />
                   <DropdownMenuItem
-                    className="cursor-pointer text-destructive focus:text-destructive flex items-center p-2 rounded hover:bg-destructive/10 text-sm"
+                    className="cursor-pointer text-red-400 focus:text-red-300 flex items-center p-2 rounded-lg hover:bg-red-500/10 focus:bg-red-500/10 text-sm font-medium transition-colors"
                     onClick={(e) => {
                       e.preventDefault();
                       router.push("/questions");
@@ -187,7 +187,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <div className="flex flex-1">
-        <aside className="hidden w-64 flex-col border-r bg-muted/20 md:flex">
+        <aside className="hidden w-64 flex-col border-r border-white/5 bg-[#101014] md:flex">
           <nav className="flex-1 space-y-2 p-4">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -196,13 +196,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
                     active
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:text-primary hover:bg-primary/10"
+                      ? "bg-[#8B5CF6]/10 text-[#8B5CF6]"
+                      : "text-gray-400 hover:text-gray-200 hover:bg-white/5"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className={`h-4 w-4 ${active ? "text-[#8B5CF6]" : "text-gray-400"}`} />
                   {item.label}
                 </Link>
               );

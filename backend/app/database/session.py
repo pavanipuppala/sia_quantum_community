@@ -9,6 +9,17 @@ if "sqlite" in settings.DATABASE_URL:
         echo=False,
         future=True,
     )
+    import difflib
+    from sqlalchemy import event
+
+    def similarity_func(a, b):
+        if not a or not b: return 0.0
+        return difflib.SequenceMatcher(None, str(a).lower(), str(b).lower()).ratio()
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def receive_connect(dbapi_connection, connection_record):
+        dbapi_connection.create_function("similarity", 2, similarity_func)
+
 else:
     engine = create_async_engine(
         settings.DATABASE_URL,

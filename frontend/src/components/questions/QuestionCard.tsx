@@ -45,18 +45,18 @@ export interface Question {
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const DIFFICULTY_COLOR: Record<string, string> = {
-  easy: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  medium: "bg-amber-100 text-amber-700 border-amber-200",
-  hard: "bg-red-100 text-red-700 border-red-200",
-  beginner: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  intermediate: "bg-amber-100 text-amber-700 border-amber-200",
-  advanced: "bg-red-100 text-red-700 border-red-200",
+  easy: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  medium: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  hard: "bg-red-500/10 text-red-400 border-red-500/20",
+  beginner: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  intermediate: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  advanced: "bg-red-500/10 text-red-400 border-red-500/20",
 };
 
 const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
-  closed: { label: "Closed", className: "bg-slate-100 text-slate-600 border-slate-200" },
-  draft: { label: "Draft", className: "bg-yellow-100 text-yellow-700 border-yellow-200" },
-  resolved: { label: "Resolved", className: "bg-emerald-100 text-emerald-700 border-emerald-200" },
+  closed: { label: "Closed", className: "bg-gray-500/10 text-gray-400 border-gray-500/20" },
+  draft: { label: "Draft", className: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" },
+  resolved: { label: "Resolved", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -179,23 +179,23 @@ export function QuestionCard({ question }: { question: Question }) {
   return (
     <>
       <LoginGateDialog open={loginGateOpen} onOpenChange={setLoginGateOpen} action={loginGateAction} />
-      <div className="group relative bg-card border rounded-xl overflow-hidden transition-all duration-200 hover:shadow-md hover:border-primary/40 flex flex-col">
+      <div className="group relative bg-[#17171E] border border-white/5 rounded-xl overflow-hidden transition-all duration-200 hover:shadow-xl hover:border-[#8B5CF6]/40 hover:-translate-y-0.5 flex flex-col">
         {/* Header: User Info & Time */}
-        <CardHeader className="pb-2 pt-4 px-5 flex flex-row items-center justify-between border-b bg-muted/10">
+        <CardHeader className="pb-2 pt-4 px-5 flex flex-row items-center justify-between border-b border-white/5 bg-white/[0.02]">
           <div className="flex items-center gap-3">
-            <Avatar className="h-8 w-8 border bg-primary/10">
-              <AvatarFallback className="text-primary font-bold text-xs">
+            <Avatar className="h-8 w-8 border border-[#8B5CF6]/20 bg-[#8B5CF6]/10">
+              <AvatarFallback className="text-[#8B5CF6] font-bold text-xs">
                 {(question.author_username || 'U').slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold hover:underline cursor-pointer">
+                <span className="text-sm font-semibold text-gray-200 hover:text-[#8B5CF6] hover:underline cursor-pointer transition-colors">
                   {question.author_username || 'Community Member'}
                 </span>
-                <Badge variant="secondary" className="text-[9px] px-1.5 py-0">Member</Badge>
+                <Badge variant="secondary" className="text-[9px] px-1.5 py-0 bg-white/5 text-gray-400 hover:bg-white/10 border-0">Member</Badge>
               </div>
-              <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+              <span className="text-[11px] text-gray-400 flex items-center gap-1">
                 <Calendar className="h-3 w-3" />
                 {question.last_activity ? (
                   <span>{question.last_activity.type === 'answer' ? 'Active' : 'Asked'} {formatDate(question.last_activity.created_at)}</span>
@@ -208,7 +208,7 @@ export function QuestionCard({ question }: { question: Question }) {
           {/* Status Badge Top Right */}
           <div className="flex gap-2">
             {isSolved && (
-              <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-emerald-50 text-emerald-700 border-emerald-200">
+              <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
                 Solved
               </span>
             )}
@@ -226,10 +226,10 @@ export function QuestionCard({ question }: { question: Question }) {
           <CardContent className="pt-4 pb-3 px-5">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold leading-snug tracking-tight mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-bold leading-snug tracking-tight mb-2 text-gray-100 group-hover:text-[#8B5CF6] transition-colors">
                   {question.title}
                 </h3>
-                <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-4">
+                <p className="text-sm text-gray-400 line-clamp-3 leading-relaxed mb-4">
                   {preview(question.content)}
                 </p>
                 
@@ -241,12 +241,12 @@ export function QuestionCard({ question }: { question: Question }) {
                     </span>
                   )}
                   {tags.slice(0, 4).map((tag) => (
-                    <Badge key={tag} variant="outline" className="text-[10px] font-mono">
+                    <Badge key={tag} variant="outline" className="text-[10px] font-mono border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
                       #{tag}
                     </Badge>
                   ))}
                   {tags.length > 4 && (
-                    <Badge variant="outline" className="text-[10px]">+{tags.length - 4}</Badge>
+                    <Badge variant="outline" className="text-[10px] border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">+{tags.length - 4}</Badge>
                   )}
                 </div>
               </div>
@@ -264,21 +264,21 @@ export function QuestionCard({ question }: { question: Question }) {
         </Link>
 
         {/* Footer: Stats & Actions */}
-        <CardFooter className="pt-3 pb-3 px-5 border-t flex items-center justify-between bg-muted/5">
-          <div className="flex items-center gap-4 text-sm text-muted-foreground font-medium">
+        <CardFooter className="pt-3 pb-3 px-5 border-t border-white/5 flex items-center justify-between bg-white/[0.01]">
+          <div className="flex items-center gap-4 text-sm text-gray-400 font-medium">
             <button 
               onClick={(e) => handleAction(e, "vote on this question")}
-              className="flex items-center gap-1.5 hover:text-primary transition-colors"
+              className="flex items-center gap-1.5 hover:text-[#8B5CF6] transition-colors"
             >
-              <ThumbsUp className={`h-4 w-4 ${hasVoted ? "fill-primary text-primary" : ""}`} />
-              <span className={hasVoted ? "text-primary font-semibold" : ""}>{voteCount}</span>
+              <ThumbsUp className={`h-4 w-4 ${hasVoted ? "fill-[#8B5CF6] text-[#8B5CF6]" : ""}`} />
+              <span className={hasVoted ? "text-[#8B5CF6] font-semibold" : ""}>{voteCount}</span>
             </button>
             <button 
               onClick={(e) => handleAction(e, "answer this question")}
-              className="flex items-center gap-1.5 hover:text-primary transition-colors"
+              className="flex items-center gap-1.5 hover:text-[#8B5CF6] transition-colors"
             >
               <MessageSquare className="h-4 w-4" />
-              <span className={answerCount > 0 ? "text-emerald-600 font-semibold" : ""}>{answerCount}</span>
+              <span className={answerCount > 0 ? "text-emerald-400 font-semibold" : ""}>{answerCount}</span>
             </button>
             <span className="flex items-center gap-1.5 cursor-default hidden sm:flex">
               <Eye className="h-4 w-4" />
@@ -290,13 +290,13 @@ export function QuestionCard({ question }: { question: Question }) {
             <Button 
               variant="ghost" 
               size="sm" 
-              className={`h-8 gap-1.5 text-xs ${isBookmarked ? 'text-primary' : 'text-muted-foreground'}`} 
+              className={`h-8 gap-1.5 text-xs transition-colors ${isBookmarked ? 'text-[#8B5CF6] hover:bg-[#8B5CF6]/10 hover:text-[#8B5CF6]' : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'}`} 
               onClick={(e) => handleAction(e, "bookmark this question")}
             >
-              <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-primary' : ''}`} />
+              <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-[#8B5CF6]' : ''}`} />
               <span className="hidden sm:inline">{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
             </Button>
-            <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs text-muted-foreground" onClick={(e) => handleAction(e, "share")}>
+            <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs text-gray-400 hover:bg-white/5 hover:text-gray-200 transition-colors" onClick={(e) => handleAction(e, "share")}>
               <Share2 className="h-4 w-4" />
               <span className="hidden sm:inline">Share</span>
             </Button>

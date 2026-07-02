@@ -16,10 +16,11 @@ export function MarkdownRenderer({ content }: { content: string }) {
               <SyntaxHighlighter
                 {...rest}
                 PreTag="div"
-                children={String(children).replace(/\n$/, '')}
                 language={match[1]}
-                style={vscDarkPlus}
-              />
+                style={vscDarkPlus as any}
+              >
+                {String(children).replace(/\n$/, '')}
+              </SyntaxHighlighter>
             ) : (
               <code {...rest} className={className}>
                 {children}

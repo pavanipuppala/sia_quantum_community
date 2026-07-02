@@ -179,6 +179,23 @@ async def get_dashboard_overview(
             if act["created_at"]:
                 act["created_at"] = act["created_at"].isoformat()
 
+        # 5. Top Contributors
+        top_contrib_query = (
+            select(User)
+            .order_by(User.learning_points.desc())
+            .limit(5)
+        )
+        top_contrib_res = await db.execute(top_contrib_query)
+        top_contributors = []
+        for u in top_contrib_res.scalars().all():
+            top_contributors.append({
+                "id": u.id,
+                "username": u.username,
+                "reputation": u.learning_points,
+                "rank": u.learning_rank,
+                "avatar_url": None # Can be expanded later if avatar URL is added to User model
+            })
+
         return {
             "stats": {
                 "total_questions": total_questions,
@@ -188,7 +205,8 @@ async def get_dashboard_overview(
             },
             "latest_questions": latest_questions,
             "trending_tags": trending_tags,
-            "recent_activity": activities
+            "recent_activity": activities,
+            "top_contributors": top_contributors
         }
     except Exception as e:
         import traceback

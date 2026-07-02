@@ -192,7 +192,10 @@ export function CommentsSection({
   }, [parentType, parentId]);
 
   useEffect(() => {
-    loadComments();
+    // Avoid calling setState synchronously in effect
+    setTimeout(() => {
+      loadComments();
+    }, 0);
   }, [loadComments]);
 
   // ── Gate helper ──

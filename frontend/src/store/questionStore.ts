@@ -5,7 +5,6 @@ import { Question } from '@/components/questions/QuestionCard';
 export interface QuestionFilters {
   sort: 'newest' | 'active' | 'votes' | 'views' | 'unanswered';
   tags: string[];
-  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'All';
   category: string;
   status: 'All' | 'solved' | 'unsolved';
   search: string;
@@ -31,7 +30,6 @@ interface QuestionStore {
 const initialFilters: QuestionFilters = {
   sort: 'newest',
   tags: [],
-  difficulty: 'All',
   category: 'All',
   status: 'All',
   search: '',
@@ -61,7 +59,6 @@ export const useQuestionStore = create<QuestionStore>((set, get) => ({
         skip,
         limit,
         category: filters.category,
-        difficulty: filters.difficulty,
         status: filters.status,
         q: filters.search,
         sort: filters.sort,

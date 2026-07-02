@@ -113,26 +113,60 @@ async def get_questions(
             # Join tags and filter
             query = query.join(Question.tag_relations).where(func.lower(Tag.name).in_(tag_list))
 
-    # 4. Search (q) - matches title, content, category, or tag name
+    # 4. Search (q) - multi-keyword fuzzy search
+    total_score_expr = None
     if q:
-        search_term = f"%{q.lower()}%"
-        # We can check tags via subquery to avoid duplicate rows
-        tag_subquery = (
-            select(question_tags.c.question_id)
-            .join(Tag, question_tags.c.tag_id == Tag.id)
-            .where(func.lower(Tag.name).like(search_term))
-        )
-        query = query.where(
-            or_(
-                func.lower(Question.title).like(search_term),
-                func.lower(Question.content).like(search_term),
-                func.lower(Question.category).like(search_term),
-                Question.id.in_(tag_subquery)
+        from sqlalchemy import case, cast, Float
+        words = [w.strip() for w in q.split() if w.strip()]
+        
+        search_conditions = []
+        score_expressions = []
+        
+        for word in words:
+            word_lower = word.lower()
+            word_pattern = f"%{word_lower}%"
+            
+            tag_exact_sub = (
+                select(func.count(Tag.id))
+                .join(question_tags)
+                .where(question_tags.c.question_id == Question.id, func.lower(Tag.name) == word_lower)
+                .scalar_subquery()
             )
-        )
+            
+            tag_partial_sub = (
+                select(func.count(Tag.id))
+                .join(question_tags)
+                .where(question_tags.c.question_id == Question.id, func.lower(Tag.name).like(word_pattern))
+                .scalar_subquery()
+            )
+            
+            word_condition = or_(
+                func.lower(Question.title).like(word_pattern),
+                func.lower(Question.content).like(word_pattern),
+                func.similarity(Question.title, word_lower) > 0.3,
+                tag_partial_sub > 0
+            )
+            search_conditions.append(word_condition)
+            
+            word_score = case(
+                (func.lower(Question.title) == word_lower, 100.0),
+                (tag_exact_sub > 0, 90.0),
+                (func.lower(Question.title).like(word_pattern), 70.0),
+                (tag_partial_sub > 0, 60.0),
+                (func.lower(Question.content).like(word_pattern), 50.0),
+                else_=cast(func.similarity(Question.title, word_lower) * 40.0, Float)
+            )
+            score_expressions.append(word_score)
+            
+        if search_conditions:
+            query = query.where(or_(*search_conditions))
+            total_score_expr = sum(score_expressions).label("total_relevance")
+            query = query.add_columns(total_score_expr)
 
     # 5. Sorting (applied on outer query or before subquery, we strip ordering for the count subquery)
-    if sort == "votes":
+    if q and total_score_expr is not None:
+        query = query.order_by(desc("total_relevance"), desc(Question.created_at))
+    elif sort == "votes":
         query = query.order_by(desc(Question.vote_count), desc(Question.created_at))
     elif sort == "views":
         query = query.order_by(desc(Question.view_count), desc(Question.created_at))
@@ -155,7 +189,11 @@ async def get_questions(
     results = (await db.execute(query)).all()
     
     questions = []
-    for q_obj, username, ans_cnt, active_at in results:
+    for row in results:
+        q_obj = row[0]
+        username = row[1]
+        ans_cnt = row[2]
+        active_at = row[3]
         # Resolve tags as simple list of string names
         # Fetch tags for this question
         tags_query = select(Tag.name).join(question_tags).where(question_tags.c.question_id == q_obj.id)

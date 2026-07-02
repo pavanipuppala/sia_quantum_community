@@ -35,7 +35,9 @@ export function GlobalSearchBar({
 
   // ── Load recent on open ──
   useEffect(() => {
-    if (open) setRecent(getRecentSearches());
+    if (open) {
+      setTimeout(() => setRecent(getRecentSearches()), 0);
+    }
   }, [open]);
 
   // ── Ctrl+K / Cmd+K global shortcut ──
